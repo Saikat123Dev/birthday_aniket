@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Birthday E-Card</title>
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --accent: #ff6b6b;
+      }
+      * {
+        box-sizing: border-box;
+        font-family: system-ui, Segoe UI, Roboto;
+      }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #071029 0%, #0f1724 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+      }
+      .card {
+        width: 920px;
+        max-width: 96vw;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: 18px;
+        padding: 36px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+      }
+      h1 {
+        color: #fff;
+        margin: 0 0 6px;
+        font-size: 40px;
+        letter-spacing: 0.4px;
+      }
+      p {
+        color: #cbd5e1;
+        margin: 0 0 20px;
+      }
+      .from {
+        color: #94a3b8;
+        margin-top: 6px;
+      }
+      .balloon {
+        position: absolute;
+        bottom: -120px;
+        width: 110px;
+        height: 150px;
+        border-radius: 60% 60% 50% 50%/70% 70% 30% 30%;
+        animation: rise linear infinite;
+        transform-origin: center bottom;
+      }
+      .string {
+        position: absolute;
+        left: 50%;
+        width: 2px;
+        height: 120px;
+        background: linear-gradient(#cbd5e1, transparent);
+        transform: translateX(-50%);
+        bottom: -120px;
+        opacity: 0.9;
+      }
+      /* different colors */
+      .b1 {
+        background: radial-gradient(
+          circle at 30% 25%,
+          #fff3 0 20%,
+          #ff7b7b 30%,
+          #ff3b6e
+        );
+        left: 60px;
+        animation-duration: 9s;
+      }
+      .b2 {
+        background: radial-gradient(
+          circle at 20% 20%,
+          #fff3 0 20%,
+          #ffd57b 30%,
+          #ffb03a
+        );
+        left: 180px;
+        animation-duration: 8s;
+        transform: scale(0.85);
+      }
+      .b3 {
+        background: radial-gradient(
+          circle at 40% 20%,
+          #fff3 0 20%,
+          #7be0ff 30%,
+          #2bb7ff
+        );
+        left: 320px;
+        animation-duration: 11s;
+        transform: scale(0.9);
+      }
+      .b4 {
+        background: radial-gradient(
+          circle at 30% 20%,
+          #fff3 0 20%,
+          #b58cff 30%,
+          #8a49ff
+        );
+        left: 740px;
+        animation-duration: 10s;
+        transform: scale(1.05);
+      }
+      @keyframes rise {
+        0% {
+          transform: translateY(30vh) rotate(-8deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(-140vh) rotate(6deg);
+        }
+        100% {
+          transform: translateY(-140vh) rotate(-8deg);
+          opacity: 0;
+        }
+      }
+      .controls {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .btn {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: #e6eef8;
+        cursor: pointer;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .big-cta {
+        display: inline-block;
+        margin-top: 16px;
+        background: linear-gradient(90deg, #ff7b7b, #8a49ff);
+        color: white;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" role="region" aria-label="Birthday e-card">
+      <div style="max-width: 58%">
+        <h1>Happy Birthday, <span id="name">Aniket</span> 🎉</h1>
+        <p id="message">
+          Happy birthday 🤍 I hope you grow into everything you want to be. Face
+          every challenge bravely and keep becoming better version of yourself.
+          Wherever life takes us , I will always wish you well. Happy 19 ✨.
+        </p>
+        <div class="from">— From: <strong>Debapriya</strong></div>
+        <div class="controls">
+          <button class="btn" onclick="changeText()">i like u very much</button>
+          <a class="big-cta" href="#" onclick="playTune();return false"
+            >Play Birthday Tune</a
+          >
+        </div>
+      </div>
+
+      <!-- Balloons -->
+      <div class="balloon b1"><div class="string"></div></div>
+      <div class="balloon b2"><div class="string"></div></div>
+      <div class="balloon b3"><div class="string"></div></div>
+      <div class="balloon b4"><div class="string"></div></div>
+
+      <!-- hidden audio: replace src with your mp3 path -->
+      <audio id="tune" src="" preload="auto"></audio>
+    </div>
+
+    <script>
+      const messages = [
+        "May your day be as bright as your smile!",
+        "Another year bolder — go conquer it!",
+        "Cake, hugs & wild celebrations — you deserve them!",
+        "Wishing you sparkles, surprises and sweet memories.",
+      ];
+
+      function changeText() {
+        const p = document.getElementById("message");
+        p.textContent = "I like you very much 😚";
+      }
+
+      // Happy Birthday melody using Web Audio API
+      function playTune() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        // Happy Birthday melody notes (in Hz)
+        // "Happy birthday to you" x2, "Happy birthday dear [name]", "Happy birthday to you"
+        const melody = [
+          { freq: 261.63, duration: 0.5 }, // C - Hap
+          { freq: 261.63, duration: 0.25 }, // C - py
+          { freq: 293.66, duration: 0.75 }, // D - birth
+          { freq: 261.63, duration: 0.75 }, // C - day
+          { freq: 349.23, duration: 0.75 }, // F - to
+          { freq: 329.63, duration: 1.5 }, // E - you
+
+          { freq: 261.63, duration: 0.5 }, // C - Hap
+          { freq: 261.63, duration: 0.25 }, // C - py
+          { freq: 293.66, duration: 0.75 }, // D - birth
+          { freq: 261.63, duration: 0.75 }, // C - day
+          { freq: 392.0, duration: 0.75 }, // G - to
+          { freq: 349.23, duration: 1.5 }, // F - you
+
+          { freq: 261.63, duration: 0.5 }, // C - Hap
+          { freq: 261.63, duration: 0.25 }, // C - py
+          { freq: 523.25, duration: 0.75 }, // C5 - birth
+          { freq: 440.0, duration: 0.75 }, // A - day
+          { freq: 349.23, duration: 0.75 }, // F - dear
+          { freq: 329.63, duration: 0.75 }, // E - [name]
+          { freq: 293.66, duration: 1.5 }, // D
+
+          { freq: 466.16, duration: 0.5 }, // Bb - Hap
+          { freq: 466.16, duration: 0.25 }, // Bb - py
+          { freq: 440.0, duration: 0.75 }, // A - birth
+          { freq: 349.23, duration: 0.75 }, // F - day
+          { freq: 392.0, duration: 0.75 }, // G - to
+          { freq: 349.23, duration: 1.5 }, // F - you
+        ];
+
+        let startTime = audioCtx.currentTime;
+
+        melody.forEach((note) => {
+          const oscillator = audioCtx.createOscillator();
+          const gainNode = audioCtx.createGain();
+
+          oscillator.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+
+          oscillator.frequency.value = note.freq;
+          oscillator.type = "sine";
+
+          gainNode.gain.setValueAtTime(0.3, startTime);
+          gainNode.gain.exponentialRampToValueAtTime(
+            0.01,
+            startTime + note.duration
+          );
+
+          oscillator.start(startTime);
+          oscillator.stop(startTime + note.duration);
+
+          startTime += note.duration;
+        });
+      }
+    </script>
+  </body>
+</html>
