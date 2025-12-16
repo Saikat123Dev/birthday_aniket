@@ -3,7 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Birthday E-Card</title>
+    <title>🎂 Happy Birthday Aniket! 🎂</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
         --bg: #0f1724;
@@ -12,256 +16,721 @@
       }
       * {
         box-sizing: border-box;
-        font-family: system-ui, Segoe UI, Roboto;
+        font-family: "Poppins", system-ui, Segoe UI, Roboto;
       }
       body {
         margin: 0;
-        background: linear-gradient(180deg, #071029 0%, #0f1724 100%);
+        background: linear-gradient(
+          135deg,
+          #1a1a2e 0%,
+          #16213e 50%,
+          #0f3460 100%
+        );
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 40px;
+        overflow: hidden;
       }
+
+      /* Floating hearts background */
+      .hearts-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: floatHeart 8s ease-in-out infinite;
+        opacity: 0.6;
+      }
+      @keyframes floatHeart {
+        0%,
+        100% {
+          transform: translateY(100vh) rotate(0deg) scale(0.8);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.6;
+        }
+        90% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-20vh) rotate(360deg) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* Sparkle stars */
+      .sparkles-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 2s ease-in-out infinite;
+        box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ffd700;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Confetti */
+      .confetti {
+        position: fixed;
+        width: 12px;
+        height: 12px;
+        top: -20px;
+        animation: confetti-fall linear infinite;
+        z-index: 2;
+      }
+      @keyframes confetti-fall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0.7;
+        }
+      }
+
       .card {
         width: 920px;
         max-width: 96vw;
         background: linear-gradient(
           135deg,
-          rgba(255, 255, 255, 0.03),
-          rgba(255, 255, 255, 0.01)
+          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.02)
         );
-        border-radius: 18px;
-        padding: 36px;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+        padding: 50px;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4),
+          0 0 100px rgba(255, 107, 107, 0.1),
+          inset 0 0 60px rgba(255, 255, 255, 0.03);
+        z-index: 10;
+        animation: cardFloat 6s ease-in-out infinite;
       }
+      @keyframes cardFloat {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* Glowing border animation */
+      .card::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+          45deg,
+          #ff6b6b,
+          #ffd93d,
+          #6bcb77,
+          #4d96ff,
+          #ff6b6b
+        );
+        background-size: 400% 400%;
+        border-radius: 32px;
+        z-index: -1;
+        animation: gradientBorder 5s ease infinite;
+        opacity: 0.7;
+      }
+      @keyframes gradientBorder {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
       h1 {
+        font-family: "Dancing Script", cursive;
         color: #fff;
-        margin: 0 0 6px;
-        font-size: 40px;
-        letter-spacing: 0.4px;
+        margin: 0 0 15px;
+        font-size: 52px;
+        letter-spacing: 1px;
+        text-shadow: 0 0 20px rgba(255, 107, 107, 0.5),
+          0 0 40px rgba(255, 107, 107, 0.3);
+        animation: titleGlow 2s ease-in-out infinite alternate;
       }
+      @keyframes titleGlow {
+        0% {
+          text-shadow: 0 0 20px rgba(255, 107, 107, 0.5),
+            0 0 40px rgba(255, 107, 107, 0.3);
+        }
+        100% {
+          text-shadow: 0 0 30px rgba(255, 215, 0, 0.7),
+            0 0 60px rgba(255, 215, 0, 0.4);
+        }
+      }
+
+      #name {
+        background: linear-gradient(90deg, #ff6b6b, #ffd93d, #ff6b6b);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 3s linear infinite;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
       p {
-        color: #cbd5e1;
-        margin: 0 0 20px;
+        color: #e0e0e0;
+        margin: 0 0 25px;
+        font-size: 17px;
+        line-height: 1.8;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
       }
       .from {
-        color: #94a3b8;
-        margin-top: 6px;
+        color: #b0b0b0;
+        margin-top: 10px;
+        font-size: 15px;
       }
+      .from strong {
+        color: #ff9ff3;
+        animation: heartBeat 1.5s ease-in-out infinite;
+        display: inline-block;
+      }
+      @keyframes heartBeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
       .balloon {
         position: absolute;
-        bottom: -120px;
-        width: 110px;
-        height: 150px;
-        border-radius: 60% 60% 50% 50%/70% 70% 30% 30%;
-        animation: rise linear infinite;
+        bottom: -180px;
+        width: 80px;
+        height: 100px;
+        border-radius: 50% 50% 50% 50%;
+        animation: floatBalloon ease-in-out infinite;
         transform-origin: center bottom;
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+      }
+      .balloon::before {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 15px solid inherit;
       }
       .string {
         position: absolute;
         left: 50%;
         width: 2px;
-        height: 120px;
-        background: linear-gradient(#cbd5e1, transparent);
+        height: 100px;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.8),
+          transparent
+        );
         transform: translateX(-50%);
-        bottom: -120px;
-        opacity: 0.9;
+        bottom: -100px;
+        animation: stringWave 2s ease-in-out infinite;
       }
-      /* different colors */
+      @keyframes stringWave {
+        0%,
+        100% {
+          transform: translateX(-50%) rotate(-3deg);
+        }
+        50% {
+          transform: translateX(-50%) rotate(3deg);
+        }
+      }
+
       .b1 {
         background: radial-gradient(
-          circle at 30% 25%,
-          #fff3 0 20%,
-          #ff7b7b 30%,
-          #ff3b6e
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.4),
+          #ff6b6b 40%,
+          #ee5a5a
         );
-        left: 60px;
-        animation-duration: 9s;
+        left: 5%;
+        animation-duration: 7s;
+        animation-delay: 0s;
       }
       .b2 {
         background: radial-gradient(
-          circle at 20% 20%,
-          #fff3 0 20%,
-          #ffd57b 30%,
-          #ffb03a
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.4),
+          #ffd93d 40%,
+          #f0c929
         );
-        left: 180px;
+        left: 20%;
         animation-duration: 8s;
-        transform: scale(0.85);
+        animation-delay: 1s;
+        width: 70px;
+        height: 85px;
       }
       .b3 {
         background: radial-gradient(
-          circle at 40% 20%,
-          #fff3 0 20%,
-          #7be0ff 30%,
-          #2bb7ff
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.4),
+          #6bcb77 40%,
+          #5ab868
         );
-        left: 320px;
-        animation-duration: 11s;
-        transform: scale(0.9);
+        left: 35%;
+        animation-duration: 9s;
+        animation-delay: 0.5s;
+        width: 90px;
+        height: 110px;
       }
       .b4 {
         background: radial-gradient(
-          circle at 30% 20%,
-          #fff3 0 20%,
-          #b58cff 30%,
-          #8a49ff
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.4),
+          #4d96ff 40%,
+          #3d86ef
         );
-        left: 740px;
-        animation-duration: 10s;
-        transform: scale(1.05);
+        right: 25%;
+        animation-duration: 7.5s;
+        animation-delay: 2s;
+        width: 75px;
+        height: 92px;
       }
-      @keyframes rise {
+      .b5 {
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.4),
+          #ff9ff3 40%,
+          #ee8fe3
+        );
+        right: 10%;
+        animation-duration: 8.5s;
+        animation-delay: 1.5s;
+        width: 85px;
+        height: 105px;
+      }
+      .b6 {
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.4),
+          #a66cff 40%,
+          #9655f0
+        );
+        right: 5%;
+        animation-duration: 6.5s;
+        animation-delay: 0.8s;
+        width: 65px;
+        height: 80px;
+      }
+
+      @keyframes floatBalloon {
         0% {
-          transform: translateY(30vh) rotate(-8deg);
+          transform: translateY(50vh) rotate(-5deg) scale(0.9);
           opacity: 0;
         }
-        10% {
+        15% {
           opacity: 1;
         }
         50% {
-          transform: translateY(-140vh) rotate(6deg);
+          transform: translateY(-60vh) rotate(5deg) scale(1);
+        }
+        85% {
+          opacity: 1;
         }
         100% {
-          transform: translateY(-140vh) rotate(-8deg);
+          transform: translateY(-120vh) rotate(-5deg) scale(0.9);
           opacity: 0;
         }
       }
+
       .controls {
         display: flex;
-        gap: 12px;
-        margin-top: 18px;
+        gap: 15px;
+        margin-top: 25px;
+        flex-wrap: wrap;
       }
       .btn {
-        background: transparent;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 10px 14px;
-        border-radius: 10px;
-        color: #e6eef8;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.05)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 14px 24px;
+        border-radius: 50px;
+        color: #fff;
         cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+      .btn:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.2),
+          rgba(255, 255, 255, 0.1)
+        );
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
       }
       .btn:active {
-        transform: translateY(1px);
+        transform: translateY(0);
       }
       .big-cta {
-        display: inline-block;
-        margin-top: 16px;
-        background: linear-gradient(90deg, #ff7b7b, #8a49ff);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #ff6b6b, #ee5a5a, #ff9ff3);
+        background-size: 200% 200%;
         color: white;
-        padding: 12px 18px;
-        border-radius: 999px;
-        font-weight: 600;
+        padding: 16px 32px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 16px;
         text-decoration: none;
+        animation: ctaGlow 3s ease infinite;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+      }
+      .big-cta:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(255, 107, 107, 0.5);
+      }
+      @keyframes ctaGlow {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .music-icon {
+        animation: bounce 1s ease infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      /* Cake emoji animation */
+      .cake {
+        position: absolute;
+        right: 40px;
+        bottom: 40px;
+        font-size: 80px;
+        animation: cakeWiggle 2s ease-in-out infinite;
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+      }
+      @keyframes cakeWiggle {
+        0%,
+        100% {
+          transform: rotate(-5deg);
+        }
+        50% {
+          transform: rotate(5deg);
+        }
       }
     </style>
   </head>
   <body>
+    <!-- Hearts Background -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- Sparkles -->
+    <div class="sparkles-container" id="sparkles"></div>
+
+    <!-- Confetti -->
+    <div id="confetti"></div>
+
     <div class="card" role="region" aria-label="Birthday e-card">
-      <div style="max-width: 58%">
+      <div style="max-width: 60%">
         <h1>Happy Birthday, <span id="name">Aniket</span> 🎉</h1>
         <p id="message">
           Happy birthday 🤍 I hope you grow into everything you want to be. Face
-          every challenge bravely and keep becoming better version of yourself.
-          Wherever life takes us , I will always wish you well. Happy 19 ✨.
+          every challenge bravely and keep becoming the better version of
+          yourself. Wherever life takes us, I will always wish you well. Happy
+          19 ✨
         </p>
-        <div class="from">— From: <strong>Debapriya</strong></div>
+        <div class="from">— With love from: <strong>Debapriya 💕</strong></div>
         <div class="controls">
           <button class="btn" onclick="changeText()">
-            i like u very much 😚
+            💝 I like u very much 💝
           </button>
-          <a class="big-cta" href="#" onclick="playTune();return false"
-            >Play Birthday Tune</a
-          >
+          <a class="big-cta" href="#" onclick="playTune();return false">
+            <span class="music-icon">🎵</span> Play Birthday Tune
+          </a>
         </div>
       </div>
+
+      <div class="cake">🎂</div>
 
       <!-- Balloons -->
       <div class="balloon b1"><div class="string"></div></div>
       <div class="balloon b2"><div class="string"></div></div>
       <div class="balloon b3"><div class="string"></div></div>
       <div class="balloon b4"><div class="string"></div></div>
-
-      <!-- hidden audio: replace src with your mp3 path -->
-      <audio id="tune" src="" preload="auto"></audio>
+      <div class="balloon b5"><div class="string"></div></div>
+      <div class="balloon b6"><div class="string"></div></div>
     </div>
 
     <script>
-      const messages = [
-        "May your day be as bright as your smile!",
-        "Another year bolder — go conquer it!",
-        "Cake, hugs & wild celebrations — you deserve them!",
-        "Wishing you sparkles, surprises and sweet memories.",
-      ];
+      // Create floating hearts
+      function createHearts() {
+        const container = document.getElementById("hearts");
+        const hearts = ["💕", "💖", "💗", "💝", "💞", "🩷", "❤️", "🧡", "💛"];
+        for (let i = 0; i < 20; i++) {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = Math.random() * 100 + "%";
+          heart.style.animationDelay = Math.random() * 8 + "s";
+          heart.style.animationDuration = 6 + Math.random() * 4 + "s";
+          heart.style.fontSize = 15 + Math.random() * 20 + "px";
+          container.appendChild(heart);
+        }
+      }
+
+      // Create sparkles
+      function createSparkles() {
+        const container = document.getElementById("sparkles");
+        for (let i = 0; i < 30; i++) {
+          const sparkle = document.createElement("div");
+          sparkle.className = "sparkle";
+          sparkle.style.left = Math.random() * 100 + "%";
+          sparkle.style.top = Math.random() * 100 + "%";
+          sparkle.style.animationDelay = Math.random() * 2 + "s";
+          sparkle.style.animationDuration = 1.5 + Math.random() * 1.5 + "s";
+          container.appendChild(sparkle);
+        }
+      }
+
+      // Create confetti
+      function createConfetti() {
+        const container = document.getElementById("confetti");
+        const colors = [
+          "#ff6b6b",
+          "#ffd93d",
+          "#6bcb77",
+          "#4d96ff",
+          "#ff9ff3",
+          "#a66cff",
+        ];
+        const shapes = ["■", "●", "▲", "★"];
+        for (let i = 0; i < 40; i++) {
+          const confetti = document.createElement("div");
+          confetti.className = "confetti";
+          confetti.textContent =
+            shapes[Math.floor(Math.random() * shapes.length)];
+          confetti.style.left = Math.random() * 100 + "%";
+          confetti.style.color =
+            colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animationDelay = Math.random() * 5 + "s";
+          confetti.style.animationDuration = 4 + Math.random() * 4 + "s";
+          confetti.style.fontSize = 10 + Math.random() * 10 + "px";
+          container.appendChild(confetti);
+        }
+      }
+
+      createHearts();
+      createSparkles();
+      createConfetti();
 
       function changeText() {
         const p = document.getElementById("message");
-        p.textContent = "I like you very much 😚";
+        p.innerHTML =
+          "I like you very much! 😚💕 You mean so much to me and I'm so happy to celebrate your special day with you! 🎂✨";
+        p.style.animation = "none";
+        p.offsetHeight;
+        p.style.animation = "titleGlow 2s ease-in-out infinite alternate";
       }
 
-      // Happy Birthday melody using Web Audio API
+      // Beautiful Happy Birthday melody using Web Audio API with harmonics
       function playTune() {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         const audioCtx = new AudioContext();
 
-        // Happy Birthday melody notes (in Hz)
-        // "Happy birthday to you" x2, "Happy birthday dear [name]", "Happy birthday to you"
+        // Create reverb effect
+        const convolver = audioCtx.createConvolver();
+        const reverbTime = 2;
+        const sampleRate = audioCtx.sampleRate;
+        const length = sampleRate * reverbTime;
+        const impulse = audioCtx.createBuffer(2, length, sampleRate);
+        for (let channel = 0; channel < 2; channel++) {
+          const channelData = impulse.getChannelData(channel);
+          for (let i = 0; i < length; i++) {
+            channelData[i] =
+              (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2);
+          }
+        }
+        convolver.buffer = impulse;
+        convolver.connect(audioCtx.destination);
+
+        // Happy Birthday melody with proper timing (in Hz)
         const melody = [
-          { freq: 261.63, duration: 0.5 }, // C - Hap
-          { freq: 261.63, duration: 0.25 }, // C - py
-          { freq: 293.66, duration: 0.75 }, // D - birth
-          { freq: 261.63, duration: 0.75 }, // C - day
-          { freq: 349.23, duration: 0.75 }, // F - to
-          { freq: 329.63, duration: 1.5 }, // E - you
+          // "Happy birthday to you"
+          { freq: 392.0, duration: 0.3 }, // G4 - Hap
+          { freq: 392.0, duration: 0.3 }, // G4 - py
+          { freq: 440.0, duration: 0.6 }, // A4 - birth
+          { freq: 392.0, duration: 0.6 }, // G4 - day
+          { freq: 523.25, duration: 0.6 }, // C5 - to
+          { freq: 493.88, duration: 1.0 }, // B4 - you
+          { freq: 0, duration: 0.2 }, // pause
 
-          { freq: 261.63, duration: 0.5 }, // C - Hap
-          { freq: 261.63, duration: 0.25 }, // C - py
-          { freq: 293.66, duration: 0.75 }, // D - birth
-          { freq: 261.63, duration: 0.75 }, // C - day
-          { freq: 392.0, duration: 0.75 }, // G - to
-          { freq: 349.23, duration: 1.5 }, // F - you
+          // "Happy birthday to you"
+          { freq: 392.0, duration: 0.3 }, // G4 - Hap
+          { freq: 392.0, duration: 0.3 }, // G4 - py
+          { freq: 440.0, duration: 0.6 }, // A4 - birth
+          { freq: 392.0, duration: 0.6 }, // G4 - day
+          { freq: 587.33, duration: 0.6 }, // D5 - to
+          { freq: 523.25, duration: 1.0 }, // C5 - you
+          { freq: 0, duration: 0.2 }, // pause
 
-          { freq: 261.63, duration: 0.5 }, // C - Hap
-          { freq: 261.63, duration: 0.25 }, // C - py
-          { freq: 523.25, duration: 0.75 }, // C5 - birth
-          { freq: 440.0, duration: 0.75 }, // A - day
-          { freq: 349.23, duration: 0.75 }, // F - dear
-          { freq: 329.63, duration: 0.75 }, // E - [name]
-          { freq: 293.66, duration: 1.5 }, // D
+          // "Happy birthday dear [name]"
+          { freq: 392.0, duration: 0.3 }, // G4 - Hap
+          { freq: 392.0, duration: 0.3 }, // G4 - py
+          { freq: 783.99, duration: 0.6 }, // G5 - birth
+          { freq: 659.25, duration: 0.6 }, // E5 - day
+          { freq: 523.25, duration: 0.6 }, // C5 - dear
+          { freq: 493.88, duration: 0.6 }, // B4 - A
+          { freq: 440.0, duration: 1.0 }, // A4 - ni-ket
+          { freq: 0, duration: 0.2 }, // pause
 
-          { freq: 466.16, duration: 0.5 }, // Bb - Hap
-          { freq: 466.16, duration: 0.25 }, // Bb - py
-          { freq: 440.0, duration: 0.75 }, // A - birth
-          { freq: 349.23, duration: 0.75 }, // F - day
-          { freq: 392.0, duration: 0.75 }, // G - to
-          { freq: 349.23, duration: 1.5 }, // F - you
+          // "Happy birthday to you"
+          { freq: 698.46, duration: 0.3 }, // F5 - Hap
+          { freq: 698.46, duration: 0.3 }, // F5 - py
+          { freq: 659.25, duration: 0.6 }, // E5 - birth
+          { freq: 523.25, duration: 0.6 }, // C5 - day
+          { freq: 587.33, duration: 0.6 }, // D5 - to
+          { freq: 523.25, duration: 1.2 }, // C5 - you
         ];
 
-        let startTime = audioCtx.currentTime;
+        let startTime = audioCtx.currentTime + 0.1;
+
+        function playNote(freq, time, duration) {
+          if (freq === 0) return; // Skip pauses
+
+          // Main oscillator (triangle for soft sound)
+          const osc1 = audioCtx.createOscillator();
+          const gain1 = audioCtx.createGain();
+          osc1.type = "triangle";
+          osc1.frequency.value = freq;
+          osc1.connect(gain1);
+          gain1.connect(convolver);
+          gain1.connect(audioCtx.destination);
+
+          // Harmonic oscillator (sine for warmth)
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          osc2.type = "sine";
+          osc2.frequency.value = freq * 2; // Octave higher
+          osc2.connect(gain2);
+          gain2.connect(audioCtx.destination);
+
+          // Sub oscillator for depth
+          const osc3 = audioCtx.createOscillator();
+          const gain3 = audioCtx.createGain();
+          osc3.type = "sine";
+          osc3.frequency.value = freq / 2; // Octave lower
+          osc3.connect(gain3);
+          gain3.connect(audioCtx.destination);
+
+          // ADSR envelope for main
+          gain1.gain.setValueAtTime(0, time);
+          gain1.gain.linearRampToValueAtTime(0.25, time + 0.05);
+          gain1.gain.linearRampToValueAtTime(0.18, time + 0.1);
+          gain1.gain.exponentialRampToValueAtTime(0.001, time + duration);
+
+          // Envelope for harmonics
+          gain2.gain.setValueAtTime(0, time);
+          gain2.gain.linearRampToValueAtTime(0.08, time + 0.05);
+          gain2.gain.exponentialRampToValueAtTime(0.001, time + duration * 0.8);
+
+          // Envelope for sub
+          gain3.gain.setValueAtTime(0, time);
+          gain3.gain.linearRampToValueAtTime(0.1, time + 0.03);
+          gain3.gain.exponentialRampToValueAtTime(0.001, time + duration * 0.7);
+
+          osc1.start(time);
+          osc1.stop(time + duration + 0.1);
+          osc2.start(time);
+          osc2.stop(time + duration + 0.1);
+          osc3.start(time);
+          osc3.stop(time + duration + 0.1);
+        }
 
         melody.forEach((note) => {
-          const oscillator = audioCtx.createOscillator();
-          const gainNode = audioCtx.createGain();
-
-          oscillator.connect(gainNode);
-          gainNode.connect(audioCtx.destination);
-
-          oscillator.frequency.value = note.freq;
-          oscillator.type = "sine";
-
-          gainNode.gain.setValueAtTime(0.3, startTime);
-          gainNode.gain.exponentialRampToValueAtTime(
-            0.01,
-            startTime + note.duration
-          );
-
-          oscillator.start(startTime);
-          oscillator.stop(startTime + note.duration);
-
+          playNote(note.freq, startTime, note.duration);
           startTime += note.duration;
         });
+
+        // Add sparkle effect when music plays
+        const sparkleContainer = document.getElementById("sparkles");
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => {
+            const sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+            sparkle.style.left = Math.random() * 100 + "%";
+            sparkle.style.top = Math.random() * 100 + "%";
+            sparkle.style.animationDuration = "1s";
+            sparkleContainer.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+          }, i * 200);
+        }
       }
     </script>
   </body>
